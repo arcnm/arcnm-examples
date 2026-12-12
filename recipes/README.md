@@ -11,7 +11,7 @@ is that these execute.
 | [`bulk-rfq-triage/triage.py`](bulk-rfq-triage/triage.py) | A folder of parts, priced concurrently and ranked by unit cost, to `triage.csv` |
 | [`quote-fairness/fairness.py`](quote-fairness/fairness.py) | A supplier's quote against the should-cost at the same lot, line by line; `--brief` adds a negotiation brief written by an agent |
 
-Both need:
+All three need these (`fairness.py` reads `ARCNM_ENV_ID` only if it is set):
 
 ```bash
 export ARCNM_API_KEY="…"     # arcnm.io → Settings → API keys

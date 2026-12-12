@@ -38,6 +38,9 @@ the price check is free, and a calculation costs EUR 0.89, paid in USDC.
 | [`recipes/quote-fairness/`](recipes/quote-fairness/) | Is this supplier quote fair? The gap to should-cost, and where it could sit |
 | [`mcp/`](mcp/) | Connect Claude, Claude Code, Cursor, GitHub Copilot or a LlamaIndex agent to ARCNM |
 | [`pay-per-call/`](pay-per-call/) | No account: a free price check, then pay per calculation in USDC, over HTTP or MCP |
+| [`atlas/`](atlas/) | Find manufacturing shops with ARCNM Atlas, for a need or for a part. EUR 0.09 a search, EUR 0.19 a part, net of VAT, from your prepaid balance |
+| [`environments/`](environments/) | The costing environments ARCNM publishes, one per country, with the labour and energy figures each prices with |
+| [`webhooks/`](webhooks/) | Receive webhooks and verify their signatures |
 | [`mock/`](mock/) | A local mock of the API, from the public spec |
 
 Full documentation: **[arcnm.io/docs](https://arcnm.io/docs)** ·

@@ -19,8 +19,8 @@ Over HTTP or over MCP. The full contract is the guide:
 
 EUR 0.89 per calculation, VAT included. One calculation is one made part in
 one environment; bought and catalogue parts are free. In USDC it is EUR 0.89
-at the posted rate, 0.98 USDC when this was written. Every offer states its
-own amount.
+at the posted rate, rounded up to the next whole cent; `GET /pay/environments`
+states the amount in force. Every offer states its own amount.
 
 - **A failed calculation is never charged.**
 - **Asking again costs nothing.** The same payer sending the same file with
@@ -97,5 +97,6 @@ in: its private key sits in an environment variable while the script runs.
 Send USDC on the Base network to its address, from an exchange or a wallet
 that supports Base.
 
-A card pays too, from 6 calculations per payment and over HTTP only: see
+A card pays too, from 7 calculations (EUR 6.23) in one payment and over HTTP
+only: see
 [the guide](https://arcnm.io/docs/pay-per-call).

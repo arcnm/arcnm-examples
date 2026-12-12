@@ -71,6 +71,25 @@
       "method": "GET",
       "path": "/api/v1/pay/price/{purchase_id}",
       "response": {"status": "200", "fields": ["status", "items", "receipt"]}
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/suppliers/search",
+      "request": {"content_type": "application/json", "fields": ["query", "limit"]},
+      "response": {"fields": ["suppliers", "note", "relax"]}
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/suppliers/match",
+      "request": {"content_type": "multipart/form-data", "fields": ["file"]},
+      "query": ["limit", "near", "filename"],
+      "response": {"fields": ["requirement", "match"]}
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/catalogue/environments",
+      "query": ["region", "limit"],
+      "response": {"fields": ["slug", "name", "currency", "current_version", "coverage_grade", "preview", "in_workspace"]}
     }
   ]
 }
