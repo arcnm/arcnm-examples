@@ -42,8 +42,9 @@ None of them needs a key or starts a calculation.
   agent calls `upload_and_quote` or `quote_part`.
 - `pay-per-call/` is free without `--pay`; with `--pay` it pays EUR 0.89 per
   calculation, VAT included, in USDC.
-- `atlas/find_shops.py`: EUR 0.09 a search, EUR 0.19 a part, net of VAT, from
-  the organization's prepaid balance.
+- `atlas/find_shops.py`: EUR 0.09 a search for up to 2 shops, EUR 0.19 a part
+  for up to 3, and EUR 0.02 for each further shop, net of VAT, from the
+  organization's prepaid balance.
 - `environments/`, `webhooks/`, `mock/` and the checks above are free.
 
 Don't run a script that costs money unless the person you work for asks.
