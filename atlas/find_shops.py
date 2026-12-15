@@ -5,8 +5,10 @@
     python atlas/find_shops.py "laser cutting stainless 12 mm near Stuttgart"
     python atlas/find_shops.py --part [path/to/part.step] [--near Stuttgart]
 
-What it costs, net of VAT, from your organization's prepaid balance: EUR 0.09
-a search, EUR 0.19 a match for a STEP file. An answer that lists no shop is
+What it costs, net of VAT, from your organization's prepaid balance: a search
+EUR 0.09 for up to 2 shops and EUR 0.02 for each further shop it delivers; a
+match for a STEP file EUR 0.19 for up to 3 shops and EUR 0.02 for each further
+shop asked for. --limit asks for more, up to 25. An answer that lists no shop is
 charged; a refused request and a failure on ARCNM's side are not. Each call
 sends an Idempotency-Key, so a retry is never charged twice.
 
@@ -78,13 +80,16 @@ def main() -> None:
     p.add_argument("query", nargs="?", help="what you need, in English, German or Spanish")
     p.add_argument("--part", nargs="?", type=Path, const=PART, help="a STEP file to match")
     p.add_argument("--near", help="a place, for a match")
-    p.add_argument("--limit", type=int, default=10, help="shops returned, 1 to 25")
+    p.add_argument("--limit", type=int,
+                   help="shops returned, 1 to 25 (default: 2 for a search, 3 for a part)")
     args = p.parse_args()
 
     if args.part:
         if not args.part.is_file():
             sys.exit(f"no such file: {args.part}")
-        params = {"limit": args.limit, "filename": args.part.name}
+        params = {"filename": args.part.name}
+        if args.limit:
+            params["limit"] = args.limit
         if args.near:
             params["near"] = args.near
         with args.part.open("rb") as handle:
@@ -95,7 +100,10 @@ def main() -> None:
               + (f", {need['material']}" if need.get("material") else ""))
         show(result.get("match") or {})
     elif args.query:
-        show(call("POST", "/suppliers/search", json={"query": args.query, "limit": args.limit}))
+        body = {"query": args.query}
+        if args.limit:
+            body["limit"] = args.limit
+        show(call("POST", "/suppliers/search", json=body))
     else:
         p.error("give a query, or --part")
 
